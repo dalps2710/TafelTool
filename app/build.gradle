@@ -5,12 +5,12 @@ plugins {
 // Der Schlüssel gehört nicht ins Repository. Passwort: lokal aus schluessel.properties,
 // bei GitHub aus dem Secret SCHLUESSEL_PASSWORT. Fehlt eines davon, bleibt die Release-APK unsigniert.
 def schluessel = file("tafeltool.jks")
-def passwort = System.getenv("SCHLUESSEL_PASSWORT")
+def passwort = System.getenv("SCHLUESSEL_PASSWORT")?.trim()
 def angaben = rootProject.file("schluessel.properties")
 if (!passwort && angaben.exists()) {
     def p = new Properties()
     angaben.withInputStream { p.load(it) }
-    passwort = p.getProperty("passwort")
+    passwort = p.getProperty("passwort")?.trim()
 }
 def signieren = schluessel.exists() && passwort
 

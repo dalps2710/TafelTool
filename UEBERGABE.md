@@ -12,7 +12,8 @@ anderen Schlüssel, sie sind für Android eine fremde App.
 - Kopfzeile `TAFELTOOL 1` der Speicherdatei: ältere Tafelbilder müssen lesbar bleiben.
 - Schlüssel und Passwort (`app/tafeltool.jks`, `schluessel.properties`) nie einchecken: Das
   Repository soll öffentlich werden. GitHub bekommt beides über Secrets, siehe `README.md`.
-- `versionCode` bei jeder neuen Version erhöhen.
+- `versionCode` bei jeder neuen Version erhöhen, dazu `versionName` und ein Abschnitt in
+  `NEUES.md`. Liegt das auf `main`, legt GitHub das Release selbst an (`.github/release.sh`).
 
 ## Aufbau (app/src/main/java/de/tafeltool)
 

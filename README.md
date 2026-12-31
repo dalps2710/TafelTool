@@ -5,6 +5,11 @@ Ab Android 5, ohne Internetzugriff, ohne Konto, ohne fremde Bibliotheken.
 
 > **Vibe Coding:** Diese App ist per Vibe Coding mit [Claude](https://claude.com) von Anthropic entstanden.
 
+## Herunterladen
+
+**[TafelTool.apk](https://github.com/dalps2710/TafelTool/releases/latest/download/TafelTool.apk)**
+(immer die neueste Version) · [alle Versionen](https://github.com/dalps2710/TafelTool/releases)
+
 ## APK bauen (Android Studio, Windows und macOS)
 
 1. ZIP entpacken, in Android Studio über **Open** den Ordner `TafelTool` öffnen.

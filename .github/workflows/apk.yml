@@ -26,3 +26,19 @@ jobs:
           name: TafelTool-APK
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+  release:
+    needs: apk
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: TafelTool-APK
+          path: apk
+      - run: sh .github/release.sh apk
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -3,6 +3,8 @@
 Native Android-App für digitale Tafeln: Zirkel, Geodreieck und Lineal zum Anfassen.
 Ab Android 5, ohne Internetzugriff, ohne Konto, ohne fremde Bibliotheken.
 
+> **Vibe Coding:** Diese App ist per Vibe Coding mit [Claude](https://claude.com) von Anthropic entstanden.
+
 ## APK bauen (Android Studio, Windows und macOS)
 
 1. ZIP entpacken, in Android Studio über **Open** den Ordner `TafelTool` öffnen.
@@ -49,3 +51,8 @@ zwei Secrets anlegen:
 - `SCHLUESSEL_BASE64`: der Schlüssel als Text. Der Befehl legt ihn in die Zwischenablage.
   - Windows (PowerShell): `[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD\app\tafeltool.jks")) | Set-Clipboard`
   - macOS (Terminal): `base64 -i app/tafeltool.jks | pbcopy`
+
+## Lizenz
+
+[MIT](LICENSE): Der Code darf frei verwendet, verändert und weitergegeben werden, solange der
+Lizenztext dabeibleibt. Ohne Gewähr.

@@ -11,7 +11,7 @@ anderen Schlüssel, sie sind für Android eine fremde App.
   über die alte installieren, und die Tafelbilder gehen verloren.
 - Kopfzeile `TAFELTOOL 1` der Speicherdatei: ältere Tafelbilder müssen lesbar bleiben.
 - Schlüssel und Passwort (`app/tafeltool.jks`, `schluessel.properties`) nie einchecken: Das
-  Repository soll öffentlich werden. GitHub bekommt beides über Secrets, siehe `LIESMICH.md`.
+  Repository soll öffentlich werden. GitHub bekommt beides über Secrets, siehe `README.md`.
 - `versionCode` bei jeder neuen Version erhöhen.
 
 ## Aufbau (app/src/main/java/de/tafeltool)

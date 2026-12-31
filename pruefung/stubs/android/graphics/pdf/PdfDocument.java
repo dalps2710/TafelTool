@@ -1,0 +1,2 @@
+package android.graphics.pdf;
+public class PdfDocument{public static final class PageInfo{public static final class Builder{public Builder(int w,int h,int n){} public PageInfo create(){return null;}}} public static final class Page{public android.graphics.Canvas getCanvas(){return null;}} public Page startPage(PageInfo i){return null;} public void finishPage(Page p){} public void writeTo(java.io.OutputStream o)throws java.io.IOException{} public void close(){}}

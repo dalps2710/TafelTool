@@ -1,0 +1,11 @@
+package android.graphics; import java.awt.*; import java.awt.geom.*; import java.util.*;
+public class Canvas { final Graphics2D g; final int w,h; final ArrayDeque<AffineTransform> st=new ArrayDeque<>();
+ public Canvas(java.awt.image.BufferedImage b){g=b.createGraphics();w=b.getWidth();h=b.getHeight();g.setRenderingHint(RenderingHints.KEY_ANTIALIASING,RenderingHints.VALUE_ANTIALIAS_ON);g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL,RenderingHints.VALUE_STROKE_PURE);g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS,RenderingHints.VALUE_FRACTIONALMETRICS_ON);}
+ public int save(){st.push(g.getTransform());return st.size();} public void restore(){g.setTransform(st.pop());} public void translate(float x,float y){g.translate(x,y);} public void rotate(float d){g.rotate(Math.toRadians(d));}
+ public void drawColor(int c){g.setColor(new Color(c,true));g.fillRect(0,0,w,h);}
+ void s(Shape s,Paint p,boolean force){g.setColor(new Color(p.color,true)); if(p.style==Paint.Style.FILL&&!force)g.fill(s); else {float[] d=p.pe instanceof DashPathEffect?((DashPathEffect)p.pe).f:null; g.setStroke(new BasicStroke(p.width,p.cap.ordinal(),p.join==Paint.Join.MITER?0:p.join==Paint.Join.ROUND?1:2,10,d,0));g.draw(s);} }
+ public void drawPath(Path q,Paint p){s(q.p,p,false);} public void drawLine(float a,float b,float c,float d,Paint p){s(new Line2D.Float(a,b,c,d),p,true);}
+ public void drawLines(float[] f,Paint p){for(int i=0;i<f.length;i+=4)drawLine(f[i],f[i+1],f[i+2],f[i+3],p);} public void drawCircle(float x,float y,float r,Paint p){s(new Ellipse2D.Float(x-r,y-r,2*r,2*r),p,false);}
+ public void drawRect(float a,float b,float c,float d,Paint p){s(new Rectangle2D.Float(a,b,c-a,d-b),p,false);} public void drawRoundRect(RectF r,float a,float b,Paint p){s(new RoundRectangle2D.Float(r.left,r.top,r.width(),r.height(),2*a,2*b),p,false);}
+ public void drawArc(RectF r,float a,float b,boolean c,Paint p){s(new Arc2D.Float(r.left,r.top,r.width(),r.height(),-a,-b,Arc2D.OPEN),p,false);}
+ public void drawText(String t,float x,float y,Paint p){float m=p.measureText(t);if(p.align==Paint.Align.CENTER)x-=m/2;if(p.align==Paint.Align.RIGHT)x-=m;g.setColor(new Color(p.color,true));g.setFont(p.font());g.drawString(t,x,y);} }

@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+# Signaturschlüssel und Passwort: niemals einchecken
+*.jks
+*.keystore
+schluessel.properties
+.idea/
+*.iml
+pruefung/out/
+pruefung/typen/
+pruefung/bilder/

@@ -1,0 +1,57 @@
+plugins {
+    id "com.android.application"
+}
+
+// Der Schlüssel gehört nicht ins Repository. Passwort: lokal aus schluessel.properties,
+// bei GitHub aus dem Secret SCHLUESSEL_PASSWORT. Fehlt eines davon, bleibt die Release-APK unsigniert.
+def schluessel = file("tafeltool.jks")
+def passwort = System.getenv("SCHLUESSEL_PASSWORT")
+def angaben = rootProject.file("schluessel.properties")
+if (!passwort && angaben.exists()) {
+    def p = new Properties()
+    angaben.withInputStream { p.load(it) }
+    passwort = p.getProperty("passwort")
+}
+def signieren = schluessel.exists() && passwort
+
+android {
+    namespace "de.tafeltool"
+    compileSdk 35
+
+    defaultConfig {
+        // Nicht ändern: Nur mit gleicher Kennung ersetzt eine neue Version die alte samt Tafelbildern
+        applicationId "de.tafeltool"
+        minSdk 21
+        targetSdk 34
+        versionCode 9
+        versionName "1.8"
+    }
+    signingConfigs {
+        // Fester Schlüssel, damit neue Versionen die alte ohne Deinstallation ersetzen
+        if (signieren) {
+            eigen {
+                storeFile schluessel
+                storePassword passwort
+                keyAlias "tafeltool"
+                keyPassword passwort
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            if (signieren) signingConfig signingConfigs.eigen
+        }
+        release {
+            if (signieren) signingConfig signingConfigs.eigen
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

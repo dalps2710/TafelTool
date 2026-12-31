@@ -1,0 +1,2 @@
+package android.graphics.pdf;
+public final class PdfRenderer implements AutoCloseable{public PdfRenderer(android.os.ParcelFileDescriptor d)throws java.io.IOException{} public int getPageCount(){return 0;} public Page openPage(int i){return null;} public void close(){} public final class Page implements AutoCloseable{public static final int RENDER_MODE_FOR_DISPLAY=1; public int getWidth(){return 0;} public int getHeight(){return 0;} public void render(android.graphics.Bitmap b,android.graphics.Rect r,android.graphics.Matrix m,int mode){} public void close(){}}}
